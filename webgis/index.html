@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CafeYuk! — Cari Cafe di Kalimantan Selatan</title>
+  <meta name="description" content="Cari cafe di Kalimantan Selatan untuk nongkrong, belajar, atau work from cafe lewat peta interaktif.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="peta_1/css/leaflet.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Navigasi utama">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="CafeYuk! beranda">
+        <img src="logo.png" alt="">
+        <span>CafeYuk!</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link is-active" href="index.html" aria-current="page">Cari Cafe</a>
+        <a class="nav-link" href="tentang.html">Tentang Projek</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-text">
+          <p class="eyebrow">974 cafe · 13 kabupaten/kota · Kalimantan Selatan</p>
+          <h1>Hello! Mau ke cafe mana hari ini?</h1>
+          <p class="lead">cari cafe yang sesuai kebutuhanmu disini!</p>
+        </div>
+        <div class="hero-art">
+          <div class="retro-card yellow">
+            <!-- animasi retro (pengganti GIF) -->
+            <svg viewBox="0 0 240 200" width="240" height="200" aria-hidden="true">
+              <g class="steam"><path d="M95 70c-8-10 8-18 0-30" fill="none" stroke="#000500" stroke-width="4" stroke-linecap="round"/></g>
+              <g class="steam s2"><path d="M120 66c-8-10 8-18 0-30" fill="none" stroke="#000500" stroke-width="4" stroke-linecap="round"/></g>
+              <g class="steam s3"><path d="M145 70c-8-10 8-18 0-30" fill="none" stroke="#000500" stroke-width="4" stroke-linecap="round"/></g>
+              <g class="bob">
+                <path d="M70 84h100l-10 76a12 12 0 0 1-12 10H92a12 12 0 0 1-12-10z" fill="#F2E6DC" stroke="#000500" stroke-width="4"/>
+                <path d="M168 98c22 0 22 34 0 34" fill="none" stroke="#000500" stroke-width="4"/>
+                <rect x="70" y="80" width="100" height="10" rx="4" fill="#4A2C21" stroke="#000500" stroke-width="4"/>
+                <circle cx="104" cy="122" r="4" fill="#000500"/><circle cx="136" cy="122" r="4" fill="#000500"/>
+                <path d="M108 136q12 10 24 0" fill="none" stroke="#000500" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="94" cy="132" r="5" fill="#7F2B2E" opacity=".5"/><circle cx="146" cy="132" r="5" fill="#7F2B2E" opacity=".5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="container filters" aria-label="Filter cafe">
+      <div class="kota-row">
+        <label class="label" for="f-kota">Kota/Kabupaten</label>
+        <select data-dd id="f-kota" class="kota-select">
+          <option value="">Semua kabupaten/kota</option>
+        </select>
+      </div>
+
+      <div class="box filter-grid">
+        <div class="search-cell">
+          <label class="label" for="f-q">Cari</label>
+          <div class="search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000500" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="f-q" class="field" type="search" placeholder="Nama cafe atau alamat…" autocomplete="off">
+          </div>
+        </div>
+        <div>
+          <label class="label" for="f-cat">Kategori</label>
+          <select data-dd id="f-cat" class="field"><option value="">Semua kategori</option></select>
+        </div>
+        <div>
+          <label class="label" for="f-rating">Rating</label>
+          <select data-dd id="f-rating" class="field">
+            <option value="">Semua rating</option>
+            <option value="3.5">3.5 ke atas</option>
+            <option value="4">4.0 ke atas</option>
+            <option value="4.5">4.5 ke atas</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="f-price">Kisaran harga</label>
+          <select data-dd id="f-price" class="field">
+            <option value="">Semua harga</option>
+            <option value="low">Hemat (mulai ≤ Rp15rb)</option>
+            <option value="mid">Sedang (mulai Rp15–30rb)</option>
+            <option value="high">Premium (mulai &gt; Rp30rb)</option>
+            <option value="known">Ada info harga</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="f-wifi">WiFi</label>
+          <select data-dd id="f-wifi" class="field">
+            <option value="">Semua</option>
+            <option value="Ada">Ada WiFi</option>
+            <option value="Tidak ada">Tidak ada WiFi</option>
+            <option value="unknown">Belum ada info</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter cepat">
+        <button class="chip" type="button" data-chip="rating45" aria-pressed="false">★ Rating 4.5+</button>
+        <button class="chip" type="button" data-chip="near" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Terdekat
+        </button>
+        <button class="chip" type="button" data-chip="nongkrong" aria-pressed="false" title="Cafe/coffee shop yang buka sampai malam (≥ 22.00)">Nongkrong</button>
+        <button class="chip" type="button" data-chip="wfc" aria-pressed="false" title="Ada WiFi dan sudah buka sejak pagi (≤ 10.00)">WFC</button>
+        <button class="chip" type="button" data-chip="h24" aria-pressed="false">Buka 24 jam</button>
+        <button class="chip" type="button" data-chip="wifi" aria-pressed="false">Ada WiFi</button>
+        <button class="chip chip-reset" type="button" id="reset">Reset filter</button>
+        <span class="result-count" id="count" aria-live="polite">Memuat…</span>
+      </div>
+    </section>
+
+    <section class="container explore" aria-label="Peta dan daftar cafe">
+      <div class="box map-box">
+        <div id="map" role="region" aria-label="Peta interaktif sebaran cafe"></div>
+        <button class="btn map-btn home" type="button" id="btn-home" aria-label="Tampilkan semua hasil">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000500" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+        <div class="map-loading" id="loading">
+          <div class="loader-cup" aria-hidden="true"></div>
+          <span id="loading-text">Menyeduh peta… (0/3)</span>
+        </div>
+      </div>
+
+      <aside class="box side" aria-label="Detail cafe">
+        <div class="side-head" id="side-head"></div>
+        <div class="side-body" id="side-body"></div>
+      </aside>
+    </section>
+  </main>
+
+  <p class="footer-mini">CafeYuk! · data hasil scraping September 2026 · peta: QGIS + Leaflet</p>
+
+  <script src="peta_1/js/leaflet.js"></script>
+  <script src="assets/js/map-core.js"></script>
+  <script src="assets/js/dropdown.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
