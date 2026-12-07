@@ -67,7 +67,8 @@
         p: p, latlng: latlng, region: region,
         cat: normCat(p.category),
         rating: Number(p.review_rating) || 0,
-        price: C.parseRupiah(p.harga_min),
+        priceMin: C.parseRupiah(p.harga_min),
+        priceMax: C.parseRupiah(p.harga_max),
         h24: C.is24h(p.open_hours),
         late: C.opensLate(p.open_hours),
         day: C.opensDaytime(p.open_hours),
@@ -135,13 +136,20 @@
   }
 
   // ---------- Filter ----------
+  // Kisaran harga: "dibawah X" memakai harga_max; "diatas 100 ribu" memakai
+  // nilai tengah harga_min–harga_max. Cafe tanpa info harga tidak ikut tampil.
   function priceMatch(c, v) {
     if (!v) return true;
-    if (c.price === null) return false;
-    if (v === 'known') return true;
-    if (v === 'low') return c.price <= 15000;
-    if (v === 'mid') return c.price > 15000 && c.price <= 30000;
-    if (v === 'high') return c.price > 30000;
+    var min = c.priceMin, max = c.priceMax;
+    if (min === null && max === null) return false;
+    var top = max !== null ? max : min;
+    if (v === 'u25') return top < 25000;
+    if (v === 'u50') return top < 50000;
+    if (v === 'u100') return top < 100000;
+    if (v === 'o100') {
+      var mid = min !== null && max !== null ? (min + max) / 2 : top;
+      return mid >= 100000;
+    }
     return true;
   }
   function wifiMatch(c, v) {
