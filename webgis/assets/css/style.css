@@ -314,7 +314,7 @@ button, input, select { font: inherit; color: inherit; }
   .facts { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
-  .container { padding: 0 18px; }
+  .container { padding-left: 18px; padding-right: 18px; }
   .explore, .map-row { grid-template-columns: 1fr; }
   .map-box, .mini-map-box { grid-column: auto; height: 460px; }
   .side { height: auto; max-height: 620px; }
