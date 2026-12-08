@@ -1,0 +1,22 @@
+## Requirements
+
+Perangkat lunak
+- Python 3.13
+- Visual Studio Code dan Jupyter Notebook (untuk menjalankan notebook cleaning)
+- QGIS 4.2 dengan plugin qgis2web
+- Browser modern (Chrome/Firefox) dan koneksi internet (basemap dan Leaflet dimuat online)
+
+Library Python
+- Pandas
+- NumPy
+- re
+- json
+
+Sumber data
+- Titik kafe: Google Maps (scraping), disimpan di `data/mentah/cafe_srap.csv`
+- Atribut tambahan (harga, WiFi, sosial media): pencarian manual di media sosial dan platform terkait, tautannya ada di kolom `link_sumber`
+- Batas administrasi Indonesia: GADM v4.1 (gadm.org), (sudah dibuat permanen layer)
+
+Kredensial
+Proyek ini tidak menggunakan API key atau kredensial
+
