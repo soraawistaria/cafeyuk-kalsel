@@ -24,13 +24,11 @@ Informasi lokasi, popularitas, harga, dan fasilitas kafe di Kalimantan Selatan m
 
 **Tujuan**
 - Memetakan persebaran kafe di Kalimantan Selatan dalam bentuk titik lokasi digital.
-- Menyajikan kepopuleran kafe berdasarkan jumlah ulasan Google Maps.
-- Menghitung jumlah kafe per kelurahan dengan analisis *Count Points in Polygon*.
 - Membantu mahasiswa dan Generasi Z mencari rekomendasi kafe, serta membantu calon pelaku usaha melihat area yang padat atau masih sedikit kafenya.
 
 ## 🌐 Cara Mengakses Website
 
-Website dapat diakses di: **[...]**
+Website dapat diakses di: **https://cafeyuk-kalsel.vercel.app/index.html**
 
 Atau buka secara lokal: unduh repo ini, lalu buka `webgis/index.html` di browser (perlu koneksi internet untuk basemap).
 
@@ -55,38 +53,36 @@ Karena data mencakup 13 kabupaten/kota, peta dibagi menjadi **tiga peta**:
 ## 🗂️ Struktur Repositori
 
 ```text
-pemetaan-kafe-kalsel/
+cafeyuk-kalsel/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── 01_raw/                 # hasil scraping Google Maps (belum diolah)
-│   ├── 02_clean/               # hasil cleaning dengan notebook
-│   └── 03_final/               # data lengkap per peta (peta1, peta2, peta3)
-├── notebooks/
-│   └── 01_cleaning_scraping.ipynb
+│   ├── bersih/                 # hasil cleaning dengan notebook
+│   ├── bersih_dengan_atribut/               # hasil cleaning yang ditambah informasi lagi
+│   └── final/               # data lengkap per peta (peta1, peta2, peta3)
+│   └── mentah/             # hasil scraping Google Maps (belum diolah) 
+├── notebook/
+│   └── main.ipynb
 ├── qgis/
 │   ├── *.qgz                   # file project QGIS
-│   ├── layers/                 # layer peta (GeoPackage)
-│   └── styles/
+│   ├── analysis/                 # hasil Count per Polygons
+│   └── batas_adm/              # batas administrasi kabupaten/kota dan kecamatan
 ├── webgis/                     # hasil ekspor qgis2web
-│   ├── index.html              # halaman pemilih peta
+│   ├── index.html              # halaman dashboard
 │   ├── peta_1/
 │   ├── peta_2/
 │   └── peta_3/
+│   └── assets/
 └── docs/
-    ├── screenshots/
-    └── layout_peta/            # hasil layout peta (PNG/PDF)
+└── layout_peta/            # hasil layout peta (PNG/PDF)
 ```
 
 ## 🧹 Cara Mengikuti Cleaning
 
 1. Pastikan sudah memiliki **VS Code**, **Jupyter Notebook**, **Python 3.13**, **pandas**, dan **numpy**.
-2. Pasang library:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Buka `notebooks/01_cleaning_scraping.ipynb` di VS Code atau Jupyter.
-4. Jalankan seluruh sel secara berurutan. Notebook membaca data dari `data/01_raw/` dan menyimpan hasilnya ke `data/02_clean/`.
+2. Pasang library
+3. Buka `notebook/main.ipynb` di VS Code atau Jupyter.
+4. Jalankan seluruh sel secara berurutan. Notebook membaca data dari `data/mentah/` dan menyimpan hasilnya ke `data/bersih/`.
 
 Tahapan cleaning: menghapus kolom yang tidak diperlukan, menyaring kafe di luar Kalimantan Selatan, menghapus duplikat berdasarkan `place_id`, menghapus kategori usaha yang tidak relevan, lalu mengekstrak `peak_day` dan `peak_hour` dari `popular_times`.
 
@@ -97,13 +93,6 @@ Tahapan cleaning: menghapus kolom yang tidak diperlukan, menyaring kafe di luar 
 3. Buka file `.qgz` di folder `qgis/`.
 
 > ⚠️ Peta QGIS bergantung pada folder `data/` dan folder lain di dalam folder `qgis/`. Jangan memindahkan atau mengubah nama folder tersebut secara terpisah. Jika dipindahkan, pindahkan seluruh repo.
-
-## 🔄 Alur Kerja
-
-```text
-Scraping Google Maps → Cleaning (Python/pandas) → Penambahan atribut manual (spreadsheet)
-→ Import ke QGIS → Count Points in Polygon → Simbologi → Ekspor qgis2web → WebGIS (Leaflet)
-```
 
 ## 📊 Sumber dan Atribut Data
 
